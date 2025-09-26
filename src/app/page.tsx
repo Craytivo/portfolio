@@ -1,103 +1,80 @@
-import Image from "next/image";
+"use client";
+
+import Hero from "@/components/Hero";
+import FeaturedProjects from "@/components/FeaturedProjects";
+import { CheckCircle, Zap, TrendingUp } from "lucide-react";
+import { useScrollAnimation } from "@/hooks/useScrollAnimation";
+import Badge from "@/components/ui/Badge";
+import BackgroundBlobs from "@/components/ui/BackgroundBlobs";
 
 export default function Home() {
-  return (
-    <div className="font-sans grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20">
-      <main className="flex flex-col gap-[32px] row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="font-mono list-inside list-decimal text-sm/6 text-center sm:text-left">
-          <li className="mb-2 tracking-[-.01em]">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] font-mono font-semibold px-1 py-0.5 rounded">
-              src/app/page.tsx
-            </code>
-            .
-          </li>
-          <li className="tracking-[-.01em]">
-            Save and see your changes instantly.
-          </li>
-        </ol>
+  useScrollAnimation();
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:w-auto"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent font-medium text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 w-full sm:w-auto md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+  return (
+  <main className="relative bg-gradient-to-br from-brand/20 via-neutral-surface to-brand/15">
+  {/* Decorative Background Blurs (subtle to protect LCP) */}
+  <BackgroundBlobs variant="subtle" />
+
+      <div className="relative">
+        <Hero />
+        
+        {/* Benefits Section */}
+        <section className="py-20 px-6 max-w-6xl mx-auto">
+          <div className="text-center mb-16">
+            <Badge variant="accent" className="mb-6 scroll-animate">
+              💰 Why Choose Craytivo
+            </Badge>
+            <h2 className="text-3xl sm:text-4xl font-heading font-bold text-navy mb-6 scroll-animate">
+              The Results You Can Expect
+            </h2>
+            <p className="text-lg text-neutral-text max-w-2xl mx-auto leading-relaxed scroll-animate">
+              Our proven process doesn't just build websites — we create digital assets that grow your business and deliver measurable ROI.
+            </p>
+          </div>
+
+          <div className="grid gap-8 md:grid-cols-3">
+            <div className="bg-neutral-surface/80 backdrop-blur-sm border border-neutral-light rounded-xl p-8 text-center shadow-sm scroll-animate">
+              <div className="w-16 h-16 bg-brand/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <TrendingUp className="w-8 h-8 text-brand" />
+              </div>
+              <h3 className="text-xl font-heading font-semibold text-navy mb-4">
+                Increase Conversions by 40%+
+              </h3>
+              <p className="text-neutral-text leading-relaxed">
+                Our conversion-optimized designs and strategic user experience turn more visitors into paying customers, boosting your bottom line.
+              </p>
+            </div>
+
+            <div className="bg-neutral-surface/80 backdrop-blur-sm border border-neutral-light rounded-xl p-8 text-center shadow-sm scroll-animate">
+              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <Zap className="w-8 h-8 text-navy" />
+              </div>
+              <h3 className="text-xl font-heading font-semibold text-navy mb-4">
+                Lightning-Fast Load Times
+              </h3>
+              <p className="text-neutral-text leading-relaxed">
+                Sites that load in under 2 seconds keep visitors engaged and rank higher on Google, driving more organic traffic to your business.
+              </p>
+            </div>
+
+            <div className="bg-neutral-surface/80 backdrop-blur-sm border border-neutral-light rounded-xl p-8 text-center shadow-sm scroll-animate">
+              <div className="w-16 h-16 bg-accent/10 rounded-full flex items-center justify-center mx-auto mb-6">
+                <CheckCircle className="w-8 h-8 text-navy" />
+              </div>
+              <h3 className="text-xl font-heading font-semibold text-navy mb-4">
+                Mobile-First & SEO Ready
+              </h3>
+              <p className="text-neutral-text leading-relaxed">
+                Built for mobile users and search engines from day one, ensuring maximum visibility and accessibility across all devices.
+              </p>
+            </div>
+          </div>
+        </section>
+        
+        <div className="scroll-animate">
+          <FeaturedProjects limit={3} />
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-[24px] flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </div>
+    </main>
   );
 }
